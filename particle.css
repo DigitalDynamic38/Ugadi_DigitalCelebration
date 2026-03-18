@@ -1,0 +1,292 @@
+.particle {
+  position: fixed;
+  width: 7px;
+  height:7px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(120deg,#1fea26,#0a9914);
+  filter: blur(1.5px); 
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: particle-fade 0.8s forwards;
+  z-index: 10000;
+}
+@keyframes particle-fade {
+  to {
+      transform: translate(var(--dx), var(--dy)) scale(0);
+      opacity: 0;
+  }
+}
+/* -----------------ugadi-----------text------ */
+#wishTelugu
+{
+    font-size: 3.7em;
+    margin-top:-5em;
+    background:url('telugu.png');
+    filter: saturate(22px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+    background-size:300%;
+    transform-origin: center;
+    animation:move 6s linear infinite;
+}
+@keyframes move { 
+  0%{
+      background-position: 50% 50%;
+  }
+  50%{
+      background-position: 0% 50%;
+  }
+  100%{
+      background-position: 100% 50%;
+  }
+}
+/* mangoooooo lleavessss */
+.leaves{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1000;
+  }
+  
+  .leaves span{
+  position:absolute;
+  display:block;
+  width:20px;
+  transform: translateY(-100px);
+  height:20px;
+  background:linear-gradient(120deg,#1fea26,#0a9914);
+  border-radius:60% 0 60% 0;
+  animation:floatLeaf 10s linear infinite;
+  opacity:0;
+  }
+  
+  .leaves span:nth-child(1){left:10%; opacity:1;animation-delay:0s;}
+  .leaves span:nth-child(2){left:25%;opacity:1; animation-delay:2s;}
+  .leaves span:nth-child(3){left:40%;opacity:1; animation-delay:4s;}
+  .leaves span:nth-child(4){left:55%; opacity:1;animation-delay:1s;}
+  .leaves span:nth-child(5){left:70%; opacity:1;animation-delay:3s;}
+  .leaves span:nth-child(6){left:85%; opacity:1;animation-delay:5s;}
+  .leaves span:nth-child(7){left:50%;opacity:1; animation-delay:6s;}
+  .leaves span:nth-child(8){left:30%;opacity:1; animation-delay:7s;}
+  
+  @keyframes floatLeaf{
+  0%{
+  transform:translateY(-100px) rotate(0deg);opacity:0;
+  }
+  30%{
+  opacity:1;
+  }
+  100%{
+  transform:translateY(110vh) rotate(360deg);opacity:0;
+  }
+  }
+  @media (max-width: 600px) 
+  {
+    /* ---------- HEADER & NAVBAR ---------- */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 333;
+  display: flex;
+  flex-direction: row;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(100px);
+}
+nav {
+  display: flex;
+  gap: 10px;
+  margin-left: 13px;
+  text-align: center;
+}
+
+nav a {
+  font-size: 15px;
+  padding: 10px;
+  border-radius: 3px;
+  font-weight: 400;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background-color: rgba(255,255,255,0.8);
+  color: #18023b;
+}
+
+/* ---------- TELUGU WISH ---------- */
+#wishTelugu {
+  font-size: 37px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+/* ---------- TESTIMONIALS ---------- */
+#testimonials {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  margin-top: 50px;
+}
+
+#testimonials h2 {
+  font-size: 19px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgb(66, 248, 29);
+}
+
+.testimonial-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonial-container {
+  display: flex;
+  gap: 22px;
+  animation: scrollTestimonials 20s linear infinite;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 15px;
+  width: 230px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 10px rgba(103, 105, 101, 0.3);
+  flex-shrink: 0;
+}
+
+.testimonial-card h3 {
+  font-size: 20px;
+  color: #ffd700;
+}
+
+.testimonial-card p {
+  font-size: 14px;
+}
+@keyframes scrollTestimonials {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.history-title {
+  font-size: 25px;
+  margin-top:78px;
+  text-align: center;
+}
+
+/* TIMELINE */
+.timeline {
+  width: 90%;
+  padding: 0 10px 20px 10px;
+  margin: auto;
+}
+
+/* EVENTS */
+.event {
+  border-left: 3px solid rgb(255, 255, 255); 
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.event h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.event p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* TELUGU QUOTES */
+.telugu-quote {
+  font-size: 18px;
+}
+
+.telugu-quote p {
+  font-size: 12px;
+}
+
+/* EVENT PULSE DOT */
+.event::before {
+  width: 10px;
+  height: 10px;
+  left: -7px;
+  top: 18px;
+}
+.input-area {
+  width: 90%;
+  padding: 15px 20px;
+  gap: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.input-area input {
+  width: 100%;
+  font-size: 18px;
+  padding: 10px;
+}
+
+.input-area button {
+  width: 50%;
+  font-size: 16px;
+  padding: 10 5px;
+}
+
+/* DOWNLOAD BUTTON */
+#anotherWishBtn {
+  width: 80%;
+  font-size: 16px;
+  padding: 10px;
+}
+
+/* MESSAGE CARD */
+.message-card {
+  width: 92%;
+  height: 90%;
+  padding: 20px;
+  font-size: 16px;
+}
+
+.message-card h2 {
+  font-size: 20px;
+}
+
+.message-card p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+#anotherWishBtn {
+  width: 40%;
+  font-size: 14px;
+  padding:12px;
+}
+#anotherWishBtn:hover {
+   background: linear-gradient(140deg,#494a48,#d0d8c3);
+  }
+.message-card .signature {
+  font-size: 14px;
+}
+
+.feedback-area h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#thankMsg {
+  font-size: 18px;
+  padding-top: 35vh;
+}}

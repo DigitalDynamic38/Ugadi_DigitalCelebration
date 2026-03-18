@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <style>
+            *{
+                box-sizing: border-box;
+                cursor:pointer;
+                font-family:'Times New Roman';
+            }
+            ::selection{
+                color: #020845;
+                background-color: #a4ffb5;
+            }
+            html,body{
+                margin:0;
+                color:white;
+                cursor: none;
+            }
+            body::-webkit-scrollbar{ 
+                width:5.7px;
+            }
+            body::-webkit-scrollbar-thumb{
+                background:linear-gradient(90deg,transparent,rgb(133, 124, 124),rgb(216, 216, 216));
+            }
+            body::-webkit-scrollbar-track{
+                background:transparent;
+                border-radius: 50px;
+            }
+            #home {
+                height: 100vh;
+                background: radial-gradient(circle at center, #200352 0%, #0f0126 80%);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding-top: 50px;
+            }
+            header{
+                position: fixed;
+                top: 0;
+                width: 100%;
+                z-index: 333;
+                display:flex;
+                flex-direction: row-reverse;
+                justify-content:space-between;
+                padding:15px;
+                border-bottom: 1px solid rgb(185, 181, 181);
+            }
+            nav{
+                display: flex;
+                gap:15px;
+                border-radius: 4px;
+                box-shadow: 0 0 10px  #18023b,0 0 15px  #18023b;
+                position:relative;
+                right:2em;
+            }
+            nav a{
+                font-size: 20px;
+                border-radius: 7px;
+                padding:10px;
+                font-weight: 500;
+                text-shadow:0 0 6px rgba(255,255,255,0.4);
+                transition: all 0.3s ease;
+            } 
+            nav a:hover{
+                color:#18023b;
+                background-color:rgba(255,255,255,0.8);
+                transform:scale(1);
+                text-shadow:0 0 12px white;
+                -webkit-box-reflect: below 4px 
+                linear-gradient(transparent, rgba(255,255,255,0.25));
+                box-shadow:0 0 4px rgba(255,255,255,0.8); 
+                letter-spacing:0.8px;
+            }
+            #about{
+                min-height:100vh;
+                background: radial-gradient(circle at center, #22025a 0%, #0f0126 80%);
+            }
+            #digitalwish {
+                display: flex;
+                flex-direction:column;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                background: radial-gradient(circle at center, #22025a 0%, #0f0126 80%);
+                padding: 20px;
+            } 
+            .input-area { 
+                display: flex;
+                align-items: center;
+                flex-direction:column;
+                justify-content: center;
+                gap: 30px;
+                margin-bottom: 5px;
+                backdrop-filter: blur(15px);
+                background: rgba(235, 232, 232, 0.839);
+                padding: 20px 30px;
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                animation: fadein 1s forwards ease-in;
+            }
+            @keyframes fadein {
+                from{opacity:0;transform: translateY(40px);}
+                to{opacity:1;transform: translate(0px);}
+            }
+            .input-area input {
+                padding:12px;
+                width: 250px;
+                font-size: 16px;
+                border-radius: 10px;
+                border: none;
+                outline: none;
+                border-bottom: #200352 solid;
+                background: rgba(255, 255, 255, 0.459);
+                backdrop-filter: blur(10px);
+                color: #200352;
+                font-size:20px;
+                text-align: center;
+                font-weight: bold;
+                animation: fadein 1s forwards ease-in 1s;
+                opacity:0;
+            }
+            .input-area button {
+                animation: fadein 1s forwards ease-in 1.5s;
+                opacity:0;
+                padding: 10px 16px;
+                font-size: 16px;
+                border-radius: 10px;
+                border: none;
+                cursor: pointer;
+                background: rgba(255, 255, 255, 0.25);
+                backdrop-filter: blur(10px);
+                color: #22025a;
+                font-weight: bold;
+                transition: transform 0.2s ease, background 0.3s ease;
+            }
+            .input-area button:hover {
+                transform: scale(1.05);
+                background: rgba(255, 255, 255, 0.854);
+            }
+            #contact{
+                min-height:100vh;
+                background: radial-gradient(circle at center, #22025a 0%, #0f0126 80%);
+            }
+            #history{
+            min-height:100vh;
+            text-align:center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #22025a 0%, #0f0126 80%);
+            }
+            .history-title{
+            font-size:50px;
+            padding-top: 1.6em;
+            margin-top:0;
+            text-shadow:0 0 15px white;
+            }
+
+            .telugu-quote{
+            font-size:25px;
+            font-weight:500;
+            background: linear-gradient(90deg,gold,rgb(147, 126, 10));
+            -webkit-background-clip: text;
+            color: transparent;
+            }
+
+            .telugu-quote p{
+            font-size:16px;
+            margin-top:4px;
+            }
+
+            .timeline{
+            width:65%;
+            margin:auto;
+            text-align:left;
+            }
+
+            .event{
+            border-left:3px solid white;
+            padding:15px 20px;
+            margin:15px 0;
+            background: radial-gradient(circle at top, #22025a 0%, #0f0126 60%);
+            position:relative;
+            border-radius:6px;
+            transition:all 0.4s ease;
+            }
+
+            .event:hover{
+                box-shadow:0 0 2px inset rgb(169, 167, 255);
+            }
+            .event::before{
+            content:"";
+            width:12px;
+            height:12px;
+            background:white;
+            border-radius:50%;
+            position:absolute;
+            left:-8px;
+            top:20px;
+            animation:pulse 2s infinite;
+            }
+            @keyframes pulse{
+                0%{box-shadow:0 0 0px white;}
+                50%{box-shadow:0 0 5px white;}
+                100%{box-shadow:0 0 0px white;}
+            }
+            .message-card {
+                width: 340px;
+                height: 400px;
+                padding: 30px;
+                border-radius: 20px;
+                text-align: center;
+                color: white;
+                font-family: 'Times New Roman';
+                /* background: linear-gradient(125deg,#450c49,#682179); */
+                background: linear-gradient(125deg,#AD1457,#EC407A); 
+                position: relative;
+                overflow: hidden;
+                border: 2px solid rgba(255, 255, 255, 0.645);
+                box-shadow: 0 0 12px #c51c54;
+            }
+            .message-card::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%);
+                transform: rotate(25deg);
+            }
+            .message-card::after {
+                content: "– from digital dynamic ❤";
+                position: absolute;
+                font-style: oblique;
+                font-family: cursive;
+                bottom: 10px;
+                left: 60%;
+                font-size: 10px;
+                opacity: 0.6;
+            }
+            .message-card h2 {
+                font-size: 26px;
+                margin-bottom: 10px;
+                color: #ffd700;
+                text-shadow: 0 0 10px rgba(255,215,0,0.7);
+            }
+
+            .message-card p {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+            .wish-btn{
+                margin-top:20px;
+                padding:10px 20px;
+                border:none;
+                border-radius:10px;
+                font-size:16px;
+                font-weight:bold;
+                background:linear-gradient(140deg,#AD1457,#fa548b);
+                color:white;
+                cursor:pointer;
+            }
+            .signature {
+                margin-bottom: 0;
+                font-size: 10px;
+                opacity:1;
+            }
+            /* -------tesmonialsss--------- */
+            #testimonials {
+                width: 100%;
+                overflow: hidden;
+                text-align: center;
+            }
+            #testimonials h2 {
+                font-size: 36px;
+                margin-top: 0;
+                 margin-bottom: 20px;
+                text-shadow: 0 0 10px white;
+            }
+            .testimonial-wrapper {
+                width: 100%;
+                overflow: hidden;
+            }
+            .testimonial-container {
+                display: flex;
+                gap: 20px;
+                width: max-content;
+                animation: scrollTestimonials 20s linear infinite;
+            }
+
+            .testimonial-card {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                padding: 15px;
+                border-radius: 15px;
+                width: 250px;
+                text-align: center;
+                color: white;
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+                flex-shrink: 0;
+            }
+
+            .testimonial-card img {
+                width: 100%;
+                height: 120px;  
+                object-fit: cover;       
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+
+            .testimonial-card h3 {
+                margin: 10px 0 8px;
+                font-size: 22px;
+                color: #ffd700;
+                text-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+            }
+
+            .testimonial-card p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            .testimonial-wrapper:hover .testimonial-container {
+                animation-play-state: paused;
+            }
+            @keyframes scrollTestimonials {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            h1, h2 {
+                margin-top: 0.67em;
+                margin-bottom: 0.67em;
+                }
+            #wishTelugu {
+                margin-bottom: 10px;
+            }
+
+            /* -------------------feedback----------------- */
+            .feedback-area {
+                min-height: 100vh;
+                display: flex; 
+                flex-direction: column; 
+                justify-content: center;
+                 align-items: center;
+                text-align: center;
+                 padding: 40px;
+                backdrop-filter: blur(15px);
+                border-radius: 20px; 
+            }
+            .feedback-area h2 { 
+                color:white; 
+                margin-bottom:30px; 
+                text-shadow:0 0 8px rgba(255,255,255,0.5);
+             }
+            .feedback-buttons { display:flex;
+                 gap:20px;
+                 flex-wrap:wrap; }
+            .feedback-buttons button {
+                padding:12px 20px; 
+                font-size:16px; 
+                font-weight:bold;
+                border:none; 
+                border-radius:10px;
+                 cursor:pointer;
+                transition: transform 0.2s ease, background 0.3s ease;
+            }
+            #yesBtn { 
+                background: linear-gradient(140deg,#f56b99,#AD1457);
+                color:white;
+             }
+            #yesBtn:hover {
+                 transform:scale(1.05);
+                  background: linear-gradient(140deg,#225f03,#98f405);
+                 }
+            #noBtn { 
+                background: linear-gradient(140deg,#fa548b,#AD1457);
+                backdrop-filter: blur(10px);
+                 color:white; 
+                }
+            #noBtn:hover { 
+                transform:scale(1.05);
+                background: linear-gradient(140deg,#1d1a1b,#a7959d);
+                 }
+            .fade-out {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            }            
+            .hidden {
+                opacity: 0;
+                visibility: hidden;
+            }
+            #thankMsg {
+            font-size: 22px;
+            margin-top: 0%;
+            padding-top: 30vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease;
+            text-align: center;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+            #thankMsg.show {
+        opacity: 1;
+        visibility: visible;
+        }
+        </style>
+        <link rel="stylesheet" href="particle.css">
+        <script src="particle.js"></script>
+    </head> 
+    <body>
+        <div class="leaves">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        <section id="home">
+            <header>
+                <nav>
+                    <a onclick="display('home')">Home</a>
+                    <a onclick="display('history')">History</a>
+                    <a onclick="display('digitalwish')">Digital-wishes</a>
+                    <a onclick="display('contact')">Feedback</a>
+                </nav>
+            </header>
+            <h1 id="wishTelugu" style="margin-top: 20px;">ఉగాది శుభాకాంక్షలు</h1>
+            <section id="testimonials">
+                <h2>6 Flavours of life..</h2>
+                <div class="testimonial-wrapper">
+                    <div class="testimonial-container">
+                        <div class="testimonial-card">
+                            <img src="sweet.jpg" alt="Sweet">
+                            <h3>Sweet</h3>
+                            <p>Represents happiness and sweetness in life. Enjoy the joy of new beginnings!</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="sour.jpg" alt="Sour">
+                            <h3>Sour</h3>
+                            <p>Represents challenges and surprises. Embrace the twists in life gracefully.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="bitter.jpg" alt="Bitter">
+                            <h3>Bitter</h3>
+                            <p>Represents sadness or hardships. Teaches patience and resilience.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="spicy.jpg" alt="Spicy">
+                            <h3>Spicy</h3>
+                            <p>Represents excitement and surprises. Keeps life thrilling and energetic.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="mango.jpg" alt="Tangy">
+                            <h3>Tangy</h3>
+                            <p>Represents new flavors and experiences. Brings curiosity and creativity.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="tamrind.jpg" alt="Astringent">
+                            <h3>Astringent</h3>
+                            <p>Represents wisdom and self-control. Encourages reflection and growth.</p>
+                        </div>
+                        <!-- Repeat first 2-3 cards for smooth infinite scroll -->
+                        <div class="testimonial-card">
+                            <img src="sweet.jpg" alt="Sweet">
+                            <h3>Sweet</h3>
+                            <p>Represents happiness and sweetness in life. Enjoy the joy of new beginnings!</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="sour.jpg" alt="Sour">
+                            <h3>Sour</h3>
+                            <p>Represents challenges and surprises. Embrace the twists in life gracefully.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="bitter.jpg" alt="Bitter">
+                            <h3>Bitter</h3>
+                            <p>Represents sadness or hardships. Teaches patience and resilience.</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <img src="spicy.jpg" alt="Spicy">
+                            <h3>Spicy</h3>
+                            <p>Represents excitement and surprises. Keeps life thrilling and energetic.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- historyyyyyyyyyyyyyyyyyyyyyyyyyyyy -->
+        <section id="history">
+            <h1 class="history-title">History of Ugadi</h1>
+            <div class="timeline" style="padding-bottom: 20px;">
+                    <div class="event">
+                    <h3>Origin of Ugadi</h3>
+                    <p>
+                    Ugadi marks the beginning of the Hindu lunar calendar year and is celebrated in Andhra Pradesh, Telangana and Karnataka.
+                    </p>
+                    </div>
+                    <div class="event">
+                        <h3>Meaning of the Word</h3>
+                        <div class="telugu-quote">
+                            "యుగాది అంటే యుగానికి ఆది"
+                            <p>The beginning of a new era</p></div>
+                        </div>
+                    <div class="event">
+                    <h3>Ancient Traditions</h3>
+                    <p>
+                    People decorate their homes with mango leaves, listen to Panchanga Sravanam and prepare the famous Ugadi Pachadi.
+                    </p>
+                    </div>
+                    <div class="event">
+                    <h3>Ugadi Pachadi Symbolism</h3>
+                    <p>
+                    Ugadi Pachadi represents six tastes of life — happiness, sadness, anger, fear, surprise and disgust.
+                    </p>
+                    </div>
+                </div>
+        </section>
+        <section id="digitalwish">
+            <div class="input-area">
+                <input type="text" id="userName" placeholder="Enter your name">
+                <button id="createWishBtn">Click Here</button>
+            </div> 
+            <button id="anotherWishBtn" onclick="downloadcard()" class="wish-btn" style="display:none;">
+                Download
+            </button> 
+        </section>
+        <section id="contact">
+                <div class="feedback-area">
+                    <h2>Do you want to give feedback?</h2>
+                    <div class="feedback-buttons">
+                     <a href="https://forms.gle/HuRd69BAPsewyoK96"><button id="yesBtn">Yes..&#10084;</button></a> 
+                     <button id="noBtn">No..👍</button>
+                    </div>
+                </div>
+                <p id="thankMsg" class="hidden">Thanks for visiting this miniwebsite..</p>
+        </section>
+        <script>
+            const no = document.getElementById("noBtn");
+            const feedbackBox = document.querySelector(".feedback-area");
+            const msg = document.getElementById("thankMsg");
+            no.addEventListener("click", () => {
+                feedbackBox.classList.add("fade-out");
+                setTimeout(() => {
+                    feedbackBox.style.display = "none";
+                    msg.classList.remove("hidden");
+                    msg.offsetHeight;
+                    msg.classList.add("show");
+                }, 500);
+            });
+         </script>
+        <script>
+            function display(id){
+                document.getElementById(id).scrollIntoView({
+                    behavior:"smooth"
+                })
+            }
+            //-----------------------------
+            function getRandom(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+            //----------------------------------
+            const btn = document.getElementById("createWishBtn");
+            btn.addEventListener("click", function(){
+                const wishes = [
+                    "✨ Start new year with old favourites..",
+                    "💫 May this Ugadi bring joy & hidden potential..",
+                    "🌿 Let this year be full of growth and success..",
+                    "🌟 Be cope with hope in this year..",
+                    "🎉 Celebrate new beginnings with happiness.."
+                ];
+                const blessings = [
+                    `<span style="color:red;">&#10084;</span> Happiness`,
+                    `<span style="color:green;">&#10084;</span> Success`,
+                    `<span style="color:blue;">&#10084;</span> Peace`,
+                    `<span style="color:purple;">&#10084;</span> Prosperity`,
+                    `<span style="color:orange;">&#10084;</span> Good Health`
+                ];
+
+                const endings = [
+                    "🌟 All the best for your bright future!",
+                    "🚀 Wishing you success in everything you do!",
+                    "✨ May you deserve all good that u truly deserved..",
+                    "🌈 Have a wonderful and joyful year ahead!",
+                    "🔥 Keep shining and achieving greatness!",
+                    "🪔 Be a light in someone's night.."
+                ];
+                let name = document.getElementById("userName").value.trim();
+                if(name === ""){
+                    alert("Please enter your name");
+                    return;
+                }
+                const inputArea = document.querySelector(".input-area");
+                const card = document.createElement("div");
+                const wishLine = getRandom(wishes);
+                const endLine = getRandom(endings);
+                const randomBlessings = blessings.sort(() => Math.random() - 0.5).slice(0, 3);
+                card.className = "message-card";
+                card.innerHTML = `<h2>Happy Ugadi ${name} <span style="color:white; text-shadow:none;">&#10084;</span></h2>
+                                <p>${wishLine}<br>
+                                May your year be filled with<br>
+                                ${randomBlessings.join("<br>")}<br>
+                                ${endLine} ${name}! 💖
+                                </p>
+                                <p class="signature">✨ ✨ ✨ </p>
+                `;
+                inputArea.replaceWith(card);
+                document.getElementById("anotherWishBtn").style.display = "block";
+            });
+            //-----------html2canvas--------
+            function downloadcard(){   
+            const card = document.querySelector(".message-card");
+                html2canvas(card, {
+                    scale: 2,
+                    backgroundColor: "#AD1457"
+                }).then(canvas =>{
+                    const imgData = canvas.toDataURL("image/png");
+                    const link = document.createElement('a');
+                    link.href = imgData;
+                    link.download = 'ugadi-wish.png';
+                    link.click();
+                });
+            }
+        </script>   
+    </body>
+</html>
